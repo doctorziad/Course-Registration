@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>University Course Registration System</title>
+<style>
+  /* One slide per page: print from the browser to get the PDF. */
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #ddd; color: #1c2430; font-family: "Segoe UI", Arial, sans-serif; }
+  section {
+    width: 13.333in; height: 7.5in; margin: 0 auto 0.3in; padding: 0.7in 0.8in;
+    background: #fff; display: flex; flex-direction: column; overflow: hidden;
+    break-after: page;
+  }
+  section:last-child { break-after: auto; }
+  h1 { margin: 0 0 0.3in; font-size: 58px; line-height: 1.15; color: #14406b; }
+  h2 { margin: 0 0 0.4in; font-size: 42px; color: #14406b; }
+  p, li { font-size: 28px; line-height: 1.4; }
+  p { margin: 0 0 0.12in; }
+  ul, ol { margin: 0; padding-left: 0.4in; }
+  li { margin-bottom: 0.13in; }
+  .title { justify-content: center; }
+  .split { flex: 1; min-height: 0; display: flex; gap: 0.5in; align-items: center; }
+  .split > ul { flex: 0 0 4.2in; }
+  .picture { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .picture img { max-width: 100%; max-height: 100%; }
+  @media print { body { background: #fff; } section { margin: 0; } }
+</style>
+</head>
+<body>
+
+<section class="title">
+  <h1>University Course<br>Registration System</h1>
+  <p>IT301 - Advanced Programming Tools</p>
+  <p>Dr. Ahmed Ali Mohammed Warad</p>
+  <p>Ali Assem, Ziad Mohamed, Amr Hesham, Ahmed Sayed</p>
+</section>
+
+<section>
+  <h2>Registration on paper finds mistakes too late</h2>
+  <ul>
+    <li>A time clash is found after the form is submitted</li>
+    <li>Students do not know how many seats are free</li>
+    <li>Nobody knows who takes a seat that becomes free</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Our program checks the rules immediately</h2>
+  <ul>
+    <li>One application and one database</li>
+    <li>It shows every rule that the student breaks</li>
+    <li>A waiting list fills the free seats</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Two roles: student and administrator</h2>
+  <div class="split">
+    <ul>
+      <li>Search, add, edit and delete</li>
+      <li>Register and drop</li>
+      <li>Waiting list</li>
+      <li>Timetable and dashboard</li>
+      <li>CSV export</li>
+    </ul>
+    <div class="picture"><img src="screenshots/02-dashboard.jpg" alt="Dashboard of the administrator"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Four rules protect every registration</h2>
+  <ul>
+    <li>Prerequisites: required courses minus passed courses</li>
+    <li>Time clash: same day and overlapping hours</li>
+    <li>Credit limit by GPA: 12, 18 or 21 hours</li>
+    <li>Capacity: a full section offers the waiting list</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Technologies</h2>
+  <ul>
+    <li>Python, standard library only</li>
+    <li>Tkinter for the windows</li>
+    <li>SQLite for the data: one file, no server</li>
+    <li>unittest for the tests</li>
+    <li>Git and GitHub</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Three layers keep the rules out of the windows</h2>
+  <div class="split">
+    <ul>
+      <li>Windows call services</li>
+      <li>Services call the database</li>
+      <li>The rules can be tested without a window</li>
+    </ul>
+    <div class="picture"><img src="diagrams/architecture.jpg" alt="Architecture diagram"></div>
+  </div>
+</section>
+
+<section>
+  <h2>The database has eight tables</h2>
+  <div class="split">
+    <ul>
+      <li>Primary and foreign keys</li>
+      <li>UNIQUE and CHECK rules</li>
+      <li>The same registration cannot be saved twice</li>
+    </ul>
+    <div class="picture"><img src="diagrams/er-diagram.jpg" alt="ER diagram"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Live demo: a seat moves by itself</h2>
+  <div class="split">
+    <ul>
+      <li>Karim asks for a full section and waits</li>
+      <li>Omar drops it</li>
+      <li>Karim gets the seat</li>
+    </ul>
+    <div class="picture"><img src="screenshots/05-seat-from-waiting-list.jpg" alt="Karim is registered in IT301"></div>
+  </div>
+</section>
+
+<section>
+  <h2>All 30 automated tests pass</h2>
+  <div class="split">
+    <ul>
+      <li>Rules and waiting list</li>
+      <li>Validation and login</li>
+      <li>Reports and CSV</li>
+      <li>A new database for each test</li>
+    </ul>
+    <div class="picture"><img src="screenshots/03-tests.jpg" alt="Test results"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Conclusion</h2>
+  <ul>
+    <li>The student gets an answer and a reason immediately</li>
+    <li>Limits: one computer, one meeting per week, no semesters</li>
+    <li>Next: a shared server and semesters</li>
+  </ul>
+  <p style="margin-top: 0.5in">Thank you. Questions?</p>
+</section>
+
+</body>
+</html>
