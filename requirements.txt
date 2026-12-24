@@ -1,0 +1,2 @@
+# Python 3.10 or newer. The project uses the standard library only:
+# tkinter, sqlite3, csv, hashlib, hmac, secrets, logging, unittest.
