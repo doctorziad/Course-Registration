@@ -70,6 +70,10 @@ class WaitlistTests(AppTestCase):
         self.register(KARIM, *TWELVE_HOURS)
         self.assertEqual(self.registration.drop(OMAR, section_id), ['2100005'])
 
-    def test_waiting_list_is_only_for_full_sections(self):
+    def test_wrong_waiting_list_requests_are_rejected(self):
         with self.assertRaisesRegex(RuleError, 'free seat'):
             self.registration.join_waitlist(KARIM, self.section('IT201').section_id)
+        section_id = self.section('IT301').section_id
+        self.registration.join_waitlist(KARIM, section_id)
+        with self.assertRaisesRegex(RuleError, 'already on the waiting list'):
+            self.registration.join_waitlist(KARIM, section_id)

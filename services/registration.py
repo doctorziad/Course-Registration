@@ -142,6 +142,8 @@ class RegistrationService:
             section = self.get_section(section_id)
             if section.free_seats > 0:
                 raise RuleError(f'{section.label} has a free seat. Register instead.')
+            if section in self.waiting_sections(student_id):
+                raise RuleError(f'You are already on the waiting list of {section.label}.')
             connection.execute(
                 'INSERT INTO waitlist (student_id, section_id) VALUES (?, ?)',
                 (student_id, section_id),
